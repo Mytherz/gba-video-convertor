@@ -1,0 +1,24 @@
+#!/bin/bash
+
+mkdir -p Output
+
+for f in *.mp4; do
+    [ -f "$f" ] || continue
+
+    ffmpeg -i "$f" \
+        -c:v mpeg4 \
+        -profile:v 0 \
+        -b:v 350k \
+        -maxrate:v 400k \
+        -bufsize:v 300k \
+        -s 240x160 \
+        -r 29.97 \
+        -g 15 \
+        -c:a aac \
+        -b:a 96k \
+        -ar 32000 \
+        -ac 2 \
+        "Output/$f"
+done
+
+echo "All conversions finished."
